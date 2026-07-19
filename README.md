@@ -1,0 +1,95 @@
+# LeNet-5 on MNIST (PyTorch)
+
+## Overview
+
+This project is a practice implementation of the classic LeNet-5 convolutional neural network using PyTorch.
+
+The goal is to understand the complete deep learning workflow from scratch, including:
+- Loading datasets
+- Building a CNN
+- Training the network
+- Evaluating performance
+- Saving trained models
+
+This project serves as preparation for reproducing more advanced research papers such as ResNet.
+
+## Paper Reference
+
+**Gradient-Based Learning Applied to Document Recognition**
+Y. LeCun, L. Bottou, Y. Bengio, P. Haffner — *Proceedings of the IEEE*, 1998
+[Paper PDF](https://github.com/tpn/pdfs/blob/master/Gradient-Based%20Learning%20Applied%20to%20Document%20Recognition%20(Lecun98).pdf)
+
+## Features
+- Load the MNIST handwritten digit dataset
+- Implement LeNet-5 from scratch
+- Train using PyTorch
+- Evaluate on the test dataset
+- Save the trained model
+
+## Project Structure
+```
+lenet-mnist-practice/
+│── data/
+│── lenet_mnist.py
+│── requirements.txt
+│── README.md
+│── .gitignore
+
+```
+
+## Installation
+```bash
+pip install -r requirements.txt
+```
+
+## Run
+```bash
+python lenet_mnist.py
+```
+
+## Dataset
+
+MNIST contains:
+- 60,000 training images
+- 10,000 testing images
+
+Each image is 1 × 28 × 28, representing grayscale handwritten digits from 0–9.
+
+## Technologies Used
+- Python
+- PyTorch
+- Torchvision
+- Matplotlib
+
+## Current Progress
+- [x] Loaded MNIST dataset
+- [x] Explored tensor shapes
+- [ ] Implement LeNet-5 architecture
+- [ ] Build training loop
+- [ ] Evaluate model
+- [ ] Save trained weights
+
+## Results
+
+*(To be updated after training)*
+
+- Test Accuracy:
+- Training Loss:
+- Epochs:
+
+## What I Learned
+- Working with tensors
+- Dataset loading using TorchVision
+- Understanding image dimensions (Channels × Height × Width)
+- Data preprocessing using transforms
+- Preparing datasets for CNN training
+
+## Future Improvements
+- Add GPU training support
+- Plot training/validation curves
+- Save checkpoints
+- Experiment with different optimizers
+
+## Next Project
+
+Reproduce the ResNet paper on CIFAR-10 and deploy the trained model using FastAPI.
