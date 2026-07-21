@@ -64,7 +64,7 @@ Each image is 1 × 28 × 28, representing grayscale handwritten digits from 0–
 ## Current Progress
 - [x] Loaded MNIST dataset
 - [x] Explored tensor shapes
-- [ ] Implement LeNet-5 architecture
+- [x] Implement LeNet-5 architecture
 - [ ] Build training loop
 - [ ] Evaluate model
 - [ ] Save trained weights
