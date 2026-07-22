@@ -22,6 +22,11 @@ image, label = train_dataset[0]
 print(f"Image shape: {image.shape}")  # [1, 28, 28] -> 1 channel, 28x28 pixels
 print(f"Label: {label}")              # the digit this image represents (0-9)
 
+
+BATCH_SIZE = 64
+train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False)
+
 class LeNet5(nn.Module):
     def __init__(self):
         super().__init__()
@@ -46,3 +51,44 @@ class LeNet5(nn.Module):
 
 model = LeNet5().to(device)
 print(model)
+
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+EPOCHS = 5
+
+for epoch in range(EPOCHS):
+    model.train()
+    running_loss = 0.0
+
+    for images, labels in train_loader:
+        images, labels = images.to(device), labels.to(device)
+
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+
+        running_loss += loss.item()
+
+    avg_loss = running_loss / len(train_loader)
+    print(f"Epoch [{epoch+1}/{EPOCHS}] - Loss: {avg_loss:.4f}")
+
+model.eval()
+correct = 0
+total = 0
+
+with torch.no_grad():
+    for images, labels in test_loader:
+        images, labels = images.to(device), labels.to(device)
+        outputs = model(images)
+        _, predicted = torch.max(outputs, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+accuracy = 100 * correct / total
+print(f"\nTest Accuracy: {accuracy:.2f}%")
+
+torch.save(model.state_dict(), "lenet_mnist.pth")
+print("Model saved as lenet_mnist.pth")
