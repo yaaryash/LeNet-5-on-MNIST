@@ -65,17 +65,17 @@ Each image is 1 × 28 × 28, representing grayscale handwritten digits from 0–
 - [x] Loaded MNIST dataset
 - [x] Explored tensor shapes
 - [x] Implement LeNet-5 architecture
-- [ ] Build training loop
-- [ ] Evaluate model
-- [ ] Save trained weights
+- [x] Build training loop
+- [x] Evaluate model
+- [x] Save trained weights
 
 ## Results
 
-*(To be updated after training)*
-
-- Test Accuracy:
-- Training Loss:
-- Epochs:
+- Test Accuracy: 98.90%
+- Training Loss: 0.0485 (final epoch)
+- Epochs: 5
+- Optimizer: Adam (lr=0.001)
+- Loss function: CrossEntropyLoss:
 
 ## What I Learned
 - Working with tensors
@@ -83,6 +83,10 @@ Each image is 1 × 28 × 28, representing grayscale handwritten digits from 0–
 - Understanding image dimensions (Channels × Height × Width)
 - Data preprocessing using transforms
 - Preparing datasets for CNN training
+- Building a CNN architecture with Conv2D, pooling, and fully connected layers
+- Writing a full training loop (forward pass, loss, backpropagation, optimizer step)
+- Evaluating a trained model on unseen test data
+- Saving trained model weights for reuse
 
 ## Future Improvements
 - Add GPU training support
